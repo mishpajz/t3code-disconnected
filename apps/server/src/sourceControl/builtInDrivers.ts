@@ -4,6 +4,7 @@ import type {
   SourceControlDriverInstance,
 } from "@t3tools/source-control-core/server/driver";
 import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
+import { BITBUCKET_ENABLED } from "@t3tools/shared/disconnected";
 import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
@@ -96,7 +97,11 @@ export const make = Effect.gen(function* () {
     sourceControlDefinitions.definitions.flatMap(({ kind }) => {
       const load = DRIVERS[kind];
       const flag = FLAGGED_DRIVERS[kind];
-      return load === undefined || (flag !== undefined && !flags[flag])
+      // t3code-disconnected: Bitbucket is disabled (DISCONNECTED.md). Without its driver the host is
+      // not listed or probed, and Bitbucket remotes read as an unsupported provider.
+      return load === undefined ||
+        (flag !== undefined && !flags[flag]) ||
+        (kind === "bitbucket" && !BITBUCKET_ENABLED)
         ? []
         : [[kind, { kind, load }] as const];
     }),

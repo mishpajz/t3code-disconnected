@@ -3,6 +3,7 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { EnvironmentId } from "@t3tools/contracts";
+import { TAILSCALE_ENABLED } from "@t3tools/shared/disconnected";
 import { it as effectIt } from "@effect/vitest";
 import type * as NodeOS from "node:os";
 import * as Effect from "effect/Effect";
@@ -103,6 +104,10 @@ const virtualInterface = (address: string, mac = "02:42:ac:11:00:01") => [
     cidr: `${address}/16`,
   },
 ];
+
+// t3code-disconnected: Tailscale is disabled (DISCONNECTED.md). These cover upstream
+// behaviour that only runs with Tailscale enabled.
+const itTailscale = effectIt.effect.skipIf(!TAILSCALE_ENABLED);
 
 describe("resolveBoundEndpoints", () => {
   it("lists every external IPv4 address for a wildcard bind, tagging the tailnet one", () => {
@@ -245,7 +250,7 @@ const layerServeConfig = (host = "127.0.0.1") =>
   );
 
 describe("DirectEndpoints Tailscale Serve", () => {
-  effectIt.effect(
+  itTailscale(
     "returns bound endpoints during validation and reuses only a completed Serve result",
     () =>
       Effect.gen(function* () {
@@ -405,5 +410,29 @@ describe("DirectEndpoints Tailscale Serve", () => {
         yield* Deferred.succeed(finishOlderResolveBridge, undefined);
         expect(yield* Fiber.join(olderResolve)).toEqual(expectedThird);
       }),
+  );
+
+  // t3code-disconnected: Tailscale is disabled (DISCONNECTED.md).
+  effectIt.effect("never runs tailscale or probes the tailnet name when Serve is requested", () =>
+    Effect.flatMap(DirectEndpoints.DirectEndpoints, (service) => service.resolve()).pipe(
+      Effect.map((endpoints) => expect(endpoints).toEqual([])),
+      Effect.provide(
+        DirectEndpoints.layer.pipe(
+          Layer.provide(
+            Layer.mergeAll(
+              layerServeConfig(),
+              Layer.succeed(
+                ChildProcessSpawner.ChildProcessSpawner,
+                ChildProcessSpawner.make(() => Effect.die("unexpected tailscale process")),
+              ),
+              Layer.succeed(
+                HttpClient.HttpClient,
+                HttpClient.make(() => Effect.die("unexpected Tailscale HTTPS probe")),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 });

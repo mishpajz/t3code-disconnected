@@ -78,8 +78,10 @@ it.effect(
         drivers.kinds,
         sourceControlDefinitions.definitions
           .map(({ kind }) => kind)
-          .filter((kind) => kind !== "tanstack-source"),
+          // t3code-disconnected: Bitbucket has no driver while it is disabled (DISCONNECTED.md).
+          .filter((kind) => kind !== "tanstack-source" && kind !== "bitbucket"),
       );
+      assert.strictEqual(yield* drivers.get(kind("bitbucket")), null);
       assert.deepStrictEqual(drivers.loaded(), []);
       assert.strictEqual(yield* drivers.get(kind("tanstack-source")), null);
       assert.strictEqual(yield* drivers.get(kind("missing")), null);

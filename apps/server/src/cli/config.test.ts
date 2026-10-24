@@ -40,6 +40,22 @@ import { resolveServerConfig } from "./config.ts";
 const deriveExplicitServerPaths = (baseDir: string, devUrl: URL | undefined) =>
   deriveServerPaths(baseDir, devUrl, { baseDirIsExplicit: true });
 
+const minimalDesktopFlags = (baseDir: string) => ({
+  mode: Option.some("desktop" as const),
+  port: Option.some(4888),
+  host: Option.none<string>(),
+  baseDir: Option.some(baseDir),
+  cwd: Option.none<string>(),
+  devUrl: Option.none<URL>(),
+  noBrowser: Option.none<boolean>(),
+  bootstrapFd: Option.none<number>(),
+  autoBootstrapProjectFromCwd: Option.none<boolean>(),
+  logWebSocketEvents: Option.none<boolean>(),
+  tailscaleServeEnabled: Option.none<boolean>(),
+  tailscaleServePort: Option.none<number>(),
+  lan: Option.none<boolean>(),
+});
+
 const encodeDesktopBootstrap = Schema.encodeEffect(Schema.fromJsonString(DesktopBackendBootstrap));
 const encodeUnknownJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -273,6 +289,40 @@ it.layer(NodeServices.layer)("cli config resolution", (it) => {
       expect(serialized).not.toContain(secret);
       expect(desktop.devAuthToken).toBeUndefined();
       expect(staticWeb.devAuthToken).toBeUndefined();
+    }),
+  );
+
+  // t3code-disconnected: Tailscale is disabled (DISCONNECTED.md).
+  it.effect("keeps Tailscale Serve off when a flag, env var or bootstrap turns it on", () =>
+    Effect.gen(function* () {
+      const baseDir = yield* FileSystem.FileSystem.pipe(
+        Effect.flatMap((fs) => fs.makeTempDirectoryScoped({ prefix: "t3-cli-tailscale-off-" })),
+      );
+      const resolve = (
+        flags: ReturnType<typeof minimalDesktopFlags>,
+        env: Record<string, string>,
+      ) =>
+        resolveServerConfig(flags, Option.none()).pipe(
+          Effect.provide(
+            Layer.mergeAll(ConfigProvider.layer(ConfigProvider.fromEnv({ env })), NetService.layer),
+          ),
+        );
+      const fromFlag = yield* resolve(
+        { ...minimalDesktopFlags(baseDir), tailscaleServeEnabled: Option.some(true) },
+        {},
+      );
+      const fromEnv = yield* resolve(minimalDesktopFlags(baseDir), {
+        T3CODE_TAILSCALE_SERVE: "true",
+      });
+      const fd = yield* openBootstrapFd(makeDesktopBootstrap({ tailscaleServeEnabled: true }));
+      const fromBootstrap = yield* resolve(minimalDesktopFlags(baseDir), {
+        T3CODE_BOOTSTRAP_FD: String(fd),
+      });
+      expect([fromFlag, fromEnv, fromBootstrap].map((c) => c.tailscaleServeEnabled)).toEqual([
+        false,
+        false,
+        false,
+      ]);
     }),
   );
 

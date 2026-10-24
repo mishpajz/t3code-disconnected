@@ -17,6 +17,7 @@ import {
   UsageReadError,
 } from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { REMOTE_PRICING_ENABLED } from "@t3tools/shared/disconnected";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -57,6 +58,7 @@ import {
   UsageAggregator,
   type PreAggregatedFileRollup,
 } from "./usageAggregation.ts";
+import { BUNDLED_USAGE_RATES } from "./usageBundledRates.ts";
 import {
   createOverrideRateTable,
   isUnlistedModel,
@@ -518,7 +520,7 @@ export const make = Effect.gen(function* () {
 
   const pricing = (): UsagePricing => ({
     status: ratesStatus,
-    source: LITELLM_RATES_URL,
+    source: REMOTE_PRICING_ENABLED ? LITELLM_RATES_URL : "Bundled rates",
     fetchedAt:
       ratesFetchedAtMs === null ? null : DateTime.formatIso(DateTime.makeUnsafe(ratesFetchedAtMs)),
     knownModels: rates.size,
@@ -537,20 +539,28 @@ export const make = Effect.gen(function* () {
     );
 
   // Outside ratesLock, which a slow fetch holds: a provisional answer prices with these.
+  const readSavedRates = fileSystem.readFileString(ratesCachePath).pipe(
+    Effect.flatMap((raw) => decodeRatesCache(raw)),
+    Effect.map((saved) => {
+      const parsed = parseRateTable(saved.document);
+      if (parsed.size === 0) return;
+      rates = parsed;
+      ratesVersion += 1;
+      persistedRatesVersion = ratesVersion;
+      ratesFetchedAtMs = saved.fetchedAtMs;
+      ratesStatus = "cached";
+    }),
+    Effect.ignoreCause,
+  );
+  // t3code-disconnected: prices come from the bundled table, never a fetch or an earlier fetch's
+  // saved copy, even on explicit refresh (DISCONNECTED.md).
+  const loadBundledRates = Effect.sync(() => {
+    rates = BUNDLED_USAGE_RATES;
+    ratesVersion += 1;
+    ratesStatus = "cached";
+  });
   const loadSavedRates = yield* Effect.cached(
-    fileSystem.readFileString(ratesCachePath).pipe(
-      Effect.flatMap((raw) => decodeRatesCache(raw)),
-      Effect.map((saved) => {
-        const parsed = parseRateTable(saved.document);
-        if (parsed.size === 0) return;
-        rates = parsed;
-        ratesVersion += 1;
-        persistedRatesVersion = ratesVersion;
-        ratesFetchedAtMs = saved.fetchedAtMs;
-        ratesStatus = "cached";
-      }),
-      Effect.ignoreCause,
-    ),
+    Effect.suspend(() => (REMOTE_PRICING_ENABLED ? readSavedRates : loadBundledRates)),
   );
 
   const fetchAndSaveRates = Effect.fn("UsageService.fetchAndSaveRates")(function* () {
@@ -586,6 +596,7 @@ export const make = Effect.gen(function* () {
 
   const ensureRates = Effect.fn("UsageService.ensureRates")(function* (force: boolean) {
     yield* loadSavedRates;
+    if (!REMOTE_PRICING_ENABLED) return;
     const now = yield* Clock.currentTimeMillis;
     const maxAgeMs = force ? RATES_REFRESH_FLOOR_MS : RATES_TTL_MS;
     if (ratesFetchedAtMs !== null && now - ratesFetchedAtMs < maxAgeMs) return;
