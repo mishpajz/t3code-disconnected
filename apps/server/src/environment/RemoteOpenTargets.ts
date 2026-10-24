@@ -1,5 +1,6 @@
 import { type RemoteOpenTarget } from "@t3tools/contracts";
 import { isLocalLoopbackHost, isTailnetHost } from "@t3tools/shared/hostClassification";
+import { TAILSCALE_ENABLED } from "@t3tools/shared/disconnected";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NetService from "@t3tools/shared/Net";
 import { readTailscaleSshEnabled, readTailscaleStatus } from "@t3tools/tailscale";
@@ -35,10 +36,14 @@ export const make = Effect.gen(function* () {
   const discoverTargets = Effect.gen(function* () {
     const username = yield* HostProcess.Username;
 
-    const tailscaleStatus = yield* readTailscaleStatus.pipe(
-      Effect.orElseSucceed(() => null),
-      Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
-    );
+    // t3code-disconnected: Tailscale is disabled (DISCONNECTED.md). A null name also
+    // skips `tailscale debug prefs` below.
+    const tailscaleStatus = TAILSCALE_ENABLED
+      ? yield* readTailscaleStatus.pipe(
+          Effect.orElseSucceed(() => null),
+          Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
+        )
+      : null;
     const magicDnsName =
       tailscaleStatus?.running === false ? null : (tailscaleStatus?.magicDnsName ?? null);
     const hostAddresses = [...(yield* yield* HostProcess.Addresses)];

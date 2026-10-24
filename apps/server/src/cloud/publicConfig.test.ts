@@ -2,10 +2,21 @@ import { assert, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 
-import { makeCloudCliOAuthConfig } from "./publicConfig.ts";
+import { hasCloudPublicConfig, makeCloudCliOAuthConfig, relayUrlConfig } from "./publicConfig.ts";
 
 const provideEnv = (env: Readonly<Record<string, string>>) =>
   Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnv({ env })));
+
+it.effect("t3code-disconnected: runtime T3 Connect config cannot enable it", () =>
+  Effect.gen(function* () {
+    assert.isFalse(hasCloudPublicConfig);
+    const result = yield* relayUrlConfig.pipe(
+      provideEnv({ T3CODE_RELAY_URL: "https://relay.example.test" }),
+      Effect.result,
+    );
+    assert.isTrue(Result.isFailure(result));
+  }),
+);
 
 it.effect("derives direct Clerk OAuth endpoints from statically injected public config", () =>
   Effect.gen(function* () {

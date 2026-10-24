@@ -1,5 +1,11 @@
 # Updating T3 Code
 
+> [!NOTE]
+> In t3code-disconnected, server self-update, `t3 update`, and the desktop auto-updater are
+> disabled, so the update button only updates providers, and the `npm`/`npx` commands below would
+> install upstream T3 Code. Update by installing a new t3code-disconnected build on each machine.
+> Version-mismatch checks still work. See [DISCONNECTED.md](../../DISCONNECTED.md).
+
 T3 Code clients and servers can run on different machines and must share a compatible orchestration protocol. When a server or provider is behind, the sidebar update button and **Settings → Environments** handle updates.
 
 ## Update everything at once

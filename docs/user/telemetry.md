@@ -1,5 +1,9 @@
 # Product usage data and diagnostics
 
+> [!NOTE]
+> In t3code-disconnected, product usage events are never sent and relay tracing is off, whatever
+> `T3CODE_TELEMETRY_ENABLED` says. See [DISCONNECTED.md](../../DISCONNECTED.md).
+
 T3 Code sends lightweight product usage events and relay connection traces to keep the app reliable and fast. Prompts, responses, file contents, and credentials are never included (unless you explicitly approve an [agent feedback](#agent-feedback) card with conversation text attached).
 
 ## Product usage events

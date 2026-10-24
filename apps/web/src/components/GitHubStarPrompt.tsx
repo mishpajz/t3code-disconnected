@@ -4,6 +4,7 @@ import {
   SourceControlProviderKind,
 } from "@t3tools/contracts";
 import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { GITHUB_STAR_PROMPT_ENABLED } from "@t3tools/shared/disconnected";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -290,7 +291,15 @@ async function starRepository(environmentId: EnvironmentId) {
  * or once the environment's GitHub account starred the repo.
  */
 export async function recordPromptSent(environmentId: EnvironmentId): Promise<void> {
-  if (shownThisSession || promptCheckInFlight || isDismissedAnywhere()) return;
+  // t3code-disconnected: no star check against api.github.com (DISCONNECTED.md).
+  if (
+    !GITHUB_STAR_PROMPT_ENABLED ||
+    shownThisSession ||
+    promptCheckInFlight ||
+    isDismissedAnywhere()
+  ) {
+    return;
+  }
   try {
     const sent = (getLocalStorageItem(SENT_KEY, Schema.Number) ?? 0) + 1;
     setLocalStorageItem(SENT_KEY, sent, Schema.Number);
