@@ -34,4 +34,6 @@ Providers enforce permissions differently, and some read-only actions proceed ev
 - **Antigravity**: May still send native approval prompts in **Full access**.
 - **ACP Registry agents**: T3 Code answers their approval requests according to the selected mode; see [ACP Registry permissions](./providers-acp.md#permissions-and-terminals).
 
+GitHub Copilot offers only **Supervised** and **Full access**; **Full access** is Copilot's own allow-all mode. See [GitHub Copilot permissions](./providers-copilot.md#permissions-plans-and-questions).
+
 See the [provider guides](./install.md#providers) for provider-specific setup and limits.
