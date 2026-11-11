@@ -8,6 +8,7 @@ import {
   type SpeechModelUnloadTimeout,
   type SpeechTranscriptionOptions,
 } from "@t3tools/contracts";
+import { RUNTIME_DOWNLOADS_ENABLED } from "@t3tools/shared/disconnected";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { speechPcm16ToFloat32 } from "@t3tools/shared/speech";
 import * as Cause from "effect/Cause";
@@ -325,7 +326,10 @@ const make = Effect.gen(function* () {
   ) {
     if (purpose === "recording" && now() < silenceRetryAt) return undefined;
     // A model download already fetches Silero; avoid racing on the shared .part file.
-    if (purpose === "recording" && downloading) return yield* store.installedPath(SILERO_VAD);
+    // t3code-disconnected: recording uses an installed Silero model and never downloads one
+    // from Hugging Face; only the user's own model Download fetches it (DISCONNECTED.md).
+    if (purpose === "recording" && (downloading || !RUNTIME_DOWNLOADS_ENABLED))
+      return yield* store.installedPath(SILERO_VAD);
     const path = yield* store.download(SILERO_VAD).pipe(
       Effect.timeout(purpose === "recording" ? "15 seconds" : "2 minutes"),
       Effect.orElseSucceed(() => undefined),
