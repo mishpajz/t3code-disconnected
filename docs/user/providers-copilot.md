@@ -6,6 +6,10 @@ the machine hosting your environment, through Copilot's own SDK. It is disabled 
 ## Set up Copilot
 
 Install the Copilot CLI on the host and run `copilot login` as the account that runs T3 Code.
+T3 Code requires Copilot CLI 1.0.123 or newer for programmatic tool calling. Copilot can use
+`run_program` to chain tool calls in a single model step. Older CLIs can fail to open a thread.
+Update with `copilot update` or your package manager.
+
 Open **Settings → Providers**, select the environment, and enable **GitHub Copilot**. Set
 **Binary path** if `copilot` is not on the host's `PATH`, then refresh provider status. The
 status shows the signed-in GitHub account.

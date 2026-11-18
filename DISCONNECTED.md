@@ -185,7 +185,8 @@ Providers the fork adds on top of upstream's. They run only the CLI the user con
 
 - [x] **GitHub Copilot provider.** A dedicated `copilot` driver runs the user's Copilot CLI (or
       a wrapper that launches it) through the official Copilot SDK, one CLI per provider
-      instance and one Copilot session per thread, sharing `~/.copilot`. It supports steering,
+      instance and one Copilot session per thread, sharing `~/.copilot`. New and resumed threads
+      enable programmatic tool calling (`run_program`) with CLI 1.0.123 or newer. It supports steering,
       Stop, queued messages, conversation rewind on checkpoint revert, plan mode with proposed
       plans, questions, native allow-all for **Full access**, subagent child threads (background
       ones outlive their turn and wake the thread when they finish), native forks, long-context model tiers, project skills (offered in the composer and sent as
