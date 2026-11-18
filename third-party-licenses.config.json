@@ -825,7 +825,7 @@
       ]
     },
     {
-      "name": "@github/copilot-sdk",
+      "name": "@microsoft/copilot-sdk",
       "sourceUrl": "https://github.com/github/copilot-sdk",
       "generatedNotice": {
         "licenseId": "MIT",
