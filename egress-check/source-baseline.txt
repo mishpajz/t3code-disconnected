@@ -6,6 +6,7 @@ accounts.google.com	apps/server/src/provider/Drivers/AntigravityDriver.ts
 accounts.google.com	apps/server/src/provider/antigravityAuthSupport.ts
 accounts.google.com	apps/server/src/provider/antigravityCallback.ts
 accounts.x.ai	packages/provider-grok/src/server/usageLimits.ts
+agent-plugins.org	apps/server/src/provider/Drivers/AntigravitySkills.ts
 agentclientprotocol.com	packages/effect-acp/src/_generated/schema-v1.gen.ts
 agentclientprotocol.com	packages/effect-acp/src/_generated/schema.gen.ts
 agentclientprotocol.com	packages/provider-acp/src/server/adapter.ts
@@ -55,7 +56,6 @@ cli-chat-proxy.grok.com	packages/provider-grok/src/server/usageLimits.ts
 cli.github.com	packages/client-runtime/src/contractLabels.ts
 cli.github.com	packages/source-control-github/src/server/GitHubPullRequestProvider.ts
 cli.github.com	packages/source-control-github/src/server/GitHubSourceControlProvider.ts
-cloudcode-pa.googleapis.com	apps/server/src/provider/antigravityUsageLimits.ts
 cloudflared	apps/server/src/cli/connect.ts
 cloudflared	apps/server/src/cloud/CloudLink.ts
 cloudflared	apps/server/src/cloud/ConnectReachability.ts
@@ -72,8 +72,6 @@ codeberg.org	packages/source-control-forgejo/src/server/ForgejoPullRequestProvid
 codeberg.org	packages/source-control-forgejo/src/server/ForgejoSourceControlProvider.ts
 coss.com	apps/web/components.json
 cursor.com	packages/source-control-cursor-origin/src/shared/definition.ts
-daily-cloudcode-pa.googleapis.com	apps/server/src/provider/antigravityUsageLimits.ts
-daily-cloudcode-pa.googleapis.com	apps/server/src/usage/cliproxyApi.ts
 dev.azure.com	packages/shared/src/cloneUrl.ts
 dev.azure.com	packages/source-control-azure-devops/src/server/AzureDevOpsCli.ts
 developers.openai.com	apps/web/src/components/mcp/mcpApps.ts
@@ -138,6 +136,7 @@ github.githubassets.com	packages/shared/src/favicon.ts
 gitlab.com	packages/client-runtime/src/contractLabels.ts
 gitlab.com	packages/source-control-gitlab/src/server/GitLabPullRequestProvider.ts
 gitlab.com	packages/source-control-gitlab/src/server/GitLabSourceControlProvider.ts
+gitlab.com	packages/source-control-gitlab/src/shared/definition.ts
 googlechromelabs.github.io	apps/server/src/preview/PreviewBrowser.ts
 hermes-agent.nousresearch.com	apps/web/src/components/mcp/mcpApps.ts
 hub.example.ts.net	apps/web/src/components/settings/AddUsageLimitSourceDialog.tsx
@@ -156,7 +155,6 @@ machine.tailnet.ts.net	apps/web/src/components/chat/LinkRequestCard.tsx
 muse.ai	apps/web/src/components/mcp/mcpApps.ts
 nightly.app.t3.codes	apps/server/src/cloud/publicConfig.ts
 nightly.app.t3.codes	apps/web/vercel.ts
-oauth2.googleapis.com	apps/server/src/provider/antigravityUsageLimits.ts
 open-vsx.org	apps/web/src/openVsxThemes.ts
 opencode.ai	packages/provider-opencode/src/server/usageLimits.ts
 openrouter.ai	apps/server/src/speech/CloudSpeech.ts
@@ -275,8 +273,6 @@ www.bing.com	packages/shared/src/preview.ts
 www.ecosia.org	packages/shared/src/preview.ts
 www.google.com	packages/shared/src/favicon.ts
 www.google.com	packages/shared/src/preview.ts
-www.googleapis.com	apps/server/src/provider/antigravityUsageLimits.ts
-www.googleapis.com	apps/server/src/usage/cliproxyApi.ts
 www.idpf.org	apps/web/src/components/files/extendedDocumentPreview.ts
 www.jsonrpc.org	packages/effect-acp/src/_generated/schema-v1.gen.ts
 www.jsonrpc.org	packages/effect-acp/src/_generated/schema.gen.ts
