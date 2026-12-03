@@ -117,7 +117,12 @@ export function MarkdownThreadLink(props: {
               />
             }
             aria-label={gt("Thread, {title}", { title })}
-            data-markdown-copy={formatHostedThreadLink(writtenRef, title, configuredHostedAppUrl())}
+            data-markdown-copy={
+              // t3code-disconnected: copy a link T3 Code itself opens, not one to app.t3.codes.
+              PROMPT_LINKS_ENABLED
+                ? formatHostedThreadLink(writtenRef, title, configuredHostedAppUrl())
+                : formatThreadLink(writtenRef, title)
+            }
           >
             <MessagesSquareIcon />
             <ContextChipLabel>{title}</ContextChipLabel>
