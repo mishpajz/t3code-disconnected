@@ -162,7 +162,8 @@ without `remote` keeps the server on loopback and revokes remote pairings.
       command palette's copy prompt link actions are hidden, since opening such a link sends
       the prompt to T3's hosted app. Pairing links for HTTPS endpoints point at the server
       itself instead of app.t3.codes, which would receive the endpoint. **Copy → Thread** and
-      copying a thread chip give a `t3-thread://` link instead of an app.t3.codes one
+      copying a thread chip, including one for a linked environment's thread inside a copied
+      table or selection, give a `t3-thread://` link instead of an app.t3.codes one
       (`PROMPT_LINKS_ENABLED`, `apps/web/src/components/promptLinks/copyPromptLink.ts`,
       `apps/web/src/components/settings/pairingUrls.ts`,
       `packages/client-runtime/src/threadReference.ts`).
