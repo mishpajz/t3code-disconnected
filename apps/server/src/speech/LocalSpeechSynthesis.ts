@@ -1,3 +1,4 @@
+import { RUNTIME_DOWNLOADS_ENABLED } from "@t3tools/shared/disconnected";
 import * as NodeOS from "node:os";
 import {
   SpeechSynthesisError,
@@ -1661,6 +1662,9 @@ const make = Effect.gen(function* () {
       store.isReady(file).pipe(Effect.map((fileReady) => !fileReady)),
     );
     if ((yield* runtimeReady) && missing.length === 0) return yield* catalog;
+    // t3code-disconnected: linking never downloads the runtime or voices it lacks; the model's
+    // own Download fetches them (DISCONNECTED.md).
+    if (!RUNTIME_DOWNLOADS_ENABLED) return yield* catalog;
     // The model file is in place; an install fetches only the runtime and voices it lacks.
     return yield* download(model.id);
   });

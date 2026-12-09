@@ -10,6 +10,7 @@ vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
 }));
 
 import {
+  loadCachedAcpRegistryIcon,
   officialAcpRegistryIconUrlForAgentId,
   resolveOfficialAcpRegistryIconUrl,
 } from "./AcpRegistryIcon";

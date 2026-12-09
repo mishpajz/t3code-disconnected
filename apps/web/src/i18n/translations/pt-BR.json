@@ -23429,5 +23429,7 @@
   "020d18c320e5dd3f": "Mover para baixo",
   "f706aecb14cff5d5": ["Entrada: ", ["tokens"], ", ", ["cached"], " em cache"],
   "4dfea773d58f15a8": ["Entrada: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Saída: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Saída: ", ["tokens"]],
+  "ca02f6525e73cf12": "Instale a versão correspondente do T3 Code nessa máquina para atualizar este servidor.",
+  "72d93a519fa56870": "Como o T3 Code original trata seus dados. Esta versão não coleta dados de uso."
 }

@@ -2,6 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
+import * as Disconnected from "@t3tools/shared/disconnected";
 import {
   DEFAULT_SERVER_SETTINGS,
   ProviderDriverKind,

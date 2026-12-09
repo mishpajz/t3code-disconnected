@@ -8,7 +8,10 @@ const { add, runAtomCommand } = vi.hoisted(() => ({
 vi.mock("./ui/toast", () => ({ toastManager: { add, close: vi.fn() } }));
 vi.mock("../rpc/atomRegistry", () => ({ appAtomRegistry: {} }));
 vi.mock("../state/sourceControl", () => ({ sourceControlEnvironment: { checkStarred: {} } }));
-vi.mock("@t3tools/client-runtime/state/runtime", () => ({ runAtomCommand }));
+vi.mock("@t3tools/client-runtime/state/runtime", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@t3tools/client-runtime/state/runtime")>()),
+  runAtomCommand,
+}));
 
 // t3code-disconnected: the star prompt must never ask GitHub about the user's stars.
 it("never checks stars or asks, however many prompts are sent", async () => {

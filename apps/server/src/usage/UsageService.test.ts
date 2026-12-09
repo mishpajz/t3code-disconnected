@@ -1247,7 +1247,15 @@ describe("UsageService", () => {
           layerService({
             prefix: "usage-copilot",
             home,
-            settings,
+            settings: {
+              ...settings,
+              providerInstances: {
+                ...settings.providerInstances,
+                [ProviderInstanceId.make("copilot")]: {
+                  driver: ProviderDriverKind.make("copilot"),
+                },
+              },
+            },
             ratesDocument: {
               "claude-sonnet-4-6": {
                 input_cost_per_token: 3e-6,

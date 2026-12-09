@@ -25067,5 +25067,7 @@
   "020d18c320e5dd3f": "Przenieś niżej",
   "f706aecb14cff5d5": ["Wejście: ", ["tokens"], ", ", ["cached"], " z pamięci podręcznej"],
   "4dfea773d58f15a8": ["Wejście: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Wyjście: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Wyjście: ", ["tokens"]],
+  "ca02f6525e73cf12": "Zainstaluj na tamtym komputerze pasującą wersję T3 Code, aby zaktualizować ten serwer.",
+  "72d93a519fa56870": "Jak oryginalne T3 Code obsługuje Twoje dane. Ta wersja nie zbiera danych o użyciu."
 }
