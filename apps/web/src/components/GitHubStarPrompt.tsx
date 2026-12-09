@@ -150,6 +150,8 @@ function dismiss(): void {
 
 /** Keeps a dismissal from any tab, client, or server in sync with the others while the app runs. */
 export function startGitHubStarPromptSync(): () => void {
+  // t3code-disconnected: the prompt is off, so there is no dismissal to sync (DISCONNECTED.md).
+  if (!GITHUB_STAR_PROMPT_ENABLED) return () => undefined;
   const unsubscribes = [
     appAtomRegistry.subscribe(starPromptServersAtom, syncDismissal),
     subscribeClientSettings(syncDismissal),

@@ -352,26 +352,30 @@ describe("t3 pair", () => {
     ),
   );
 
-  itTailscale("refuses --tailscale before turning on Serve when the policy keeps clients local", () =>
-    withDescriptorServer((origin) =>
-      Effect.gen(function* () {
-        const baseDir = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-pair-policy-test-"));
-        const policyPath = NodePath.join(baseDir, "policy.json");
-        NodeFS.writeFileSync(
-          policyPath,
-          JSON.stringify({
-            schemaVersion: 1,
-            organization: "Example Corp",
-            limits: { clients: ["desktop", "local-browser"] },
-          }),
-        );
-        yield* persistServerRuntimeState({
-          path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
-          state: yield* makePersistedServerRuntimeState({
-            config: { host: "127.0.0.1", devUrl: undefined },
-            port: Number(new URL(origin).port),
-          }),
-        });
+  itTailscale(
+    "refuses --tailscale before turning on Serve when the policy keeps clients local",
+    () =>
+      withDescriptorServer((origin) =>
+        Effect.gen(function* () {
+          const baseDir = NodeFS.mkdtempSync(
+            NodePath.join(NodeOS.tmpdir(), "t3-pair-policy-test-"),
+          );
+          const policyPath = NodePath.join(baseDir, "policy.json");
+          NodeFS.writeFileSync(
+            policyPath,
+            JSON.stringify({
+              schemaVersion: 1,
+              organization: "Example Corp",
+              limits: { clients: ["desktop", "local-browser"] },
+            }),
+          );
+          yield* persistServerRuntimeState({
+            path: NodePath.join(baseDir, "userdata", "server-runtime.json"),
+            state: yield* makePersistedServerRuntimeState({
+              config: { host: "127.0.0.1", devUrl: undefined },
+              port: Number(new URL(origin).port),
+            }),
+          });
 
           const error = yield* provideCliTestLayers(
             runCli(["pair", "--base-dir", baseDir, "--tailscale"]).pipe(

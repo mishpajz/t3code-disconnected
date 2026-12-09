@@ -3,6 +3,7 @@ import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 
 import { EnvironmentId, ProjectId } from "./baseSchemas.ts";
+import { PROVIDER_UPDATE_CHECKS_DEFAULT } from "./disconnected.ts";
 import { canonicalJsonDigest } from "./canonicalDigest.ts";
 import { ExecutionEnvironmentDescriptor } from "./environment.ts";
 import type { ProviderOptionDescriptor } from "./model.ts";
@@ -857,7 +858,8 @@ describe("sparse ServerSettings wire encoding", () => {
       sparseSettings: { defaultAutoPull: true },
     });
     expect(compact.settings.defaultAutoPull).toBe(true);
-    expect(compact.settings.enableProviderUpdateChecks).toBe(true);
+    // t3code-disconnected: provider update checks default off (DISCONNECTED.md).
+    expect(compact.settings.enableProviderUpdateChecks).toBe(PROVIDER_UPDATE_CHECKS_DEFAULT);
     expect(compact).not.toHaveProperty("sparseSettings");
   });
 

@@ -1,6 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
+import { vi } from "vite-plus/test";
 import type { EnvironmentId } from "@t3tools/contracts";
 import type { RelayHostRequestStatus } from "@t3tools/contracts/relay";
 import { decodeRelayJwt, RELAY_HOST_REQUEST_TYP, verifyRelayJwt } from "@t3tools/shared/relayJwt";
@@ -15,6 +16,12 @@ import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import { CLOUD_LINKED_USER_ID } from "./config.ts";
 import * as EnvironmentKeys from "./environmentKeys.ts";
 import * as HostEnrollment from "./HostEnrollment.ts";
+
+// t3code-disconnected: these tests cover upstream's enrollment, so they turn T3 Connect on.
+vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
+  T3_CONNECT_ENABLED: true,
+}));
 
 const RELAY = "https://relay.example.test";
 const ENVIRONMENT_ID = "env-host-test" as EnvironmentId;

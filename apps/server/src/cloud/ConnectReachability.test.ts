@@ -1,4 +1,5 @@
 // @effect-diagnostics nodeBuiltinImport:off - reads the user guide to check its anchors.
+import { TAILSCALE_ENABLED } from "@t3tools/shared/disconnected";
 import * as NodeNet from "node:net";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { SpawnExecutableResolution, type SpawnExecutableResolver } from "@t3tools/shared/shell";
@@ -305,7 +306,8 @@ describe("ConnectReachability tailscale and edge probes", () => {
     );
   const noRestart = () => Effect.succeed(false);
 
-  it.effect("names the exit node when the edge is unreachable", () =>
+  // t3code-disconnected: Tailscale is disabled (DISCONNECTED.md).
+  it.effect.skipIf(!TAILSCALE_ENABLED)("names the exit node when the edge is unreachable", () =>
     Effect.gen(function* () {
       using _connect = mockEdgeTimeout();
       const { counter, spawner } = countingSpawner();

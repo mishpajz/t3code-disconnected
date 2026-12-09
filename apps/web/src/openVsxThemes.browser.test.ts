@@ -4,6 +4,12 @@ import { describe, expect, it, vi } from "vite-plus/test";
 
 import { importOpenVsxThemeExtension, type OpenVsxThemeExtension } from "./openVsxThemes";
 
+// t3code-disconnected: this test covers upstream's Open VSX theme import, so it turns them on.
+vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
+  THEME_MARKETPLACE_ENABLED: true,
+}));
+
 const ASSET_ROOT = "https://open-vsx.org/api/demo/theme/1.0.0/file";
 const EXTENSION: OpenVsxThemeExtension = {
   collectionId: "open-vsx:demo.theme",
