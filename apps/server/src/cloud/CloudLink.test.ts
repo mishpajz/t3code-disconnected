@@ -35,6 +35,13 @@ import {
 } from "./config.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import { vi } from "vite-plus/test";
+
+// t3code-disconnected: these tests cover upstream's T3 Connect, so they turn it on.
+vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
+  T3_CONNECT_ENABLED: true,
+}));
 
 const encode = (value: string) => new TextEncoder().encode(value);
 

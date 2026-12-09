@@ -25,6 +25,7 @@ const { fromPartition, sessions } = vi.hoisted(() => ({
       readonly getSpellCheckerLanguages: ReturnType<typeof vi.fn<() => string[]>>;
       readonly availableSpellCheckerLanguages: string[];
       readonly setSpellCheckerLanguages: ReturnType<typeof vi.fn>;
+      readonly setSpellCheckerEnabled: ReturnType<typeof vi.fn>;
       readonly webRequest: { readonly onBeforeSendHeaders: ReturnType<typeof vi.fn> };
     }
   >(),
@@ -189,6 +190,7 @@ describe("BrowserSession", () => {
         getSpellCheckerLanguages: vi.fn(() => ["en-US"]),
         availableSpellCheckerLanguages: ["de-DE", "en-GB", "en-US", "fr-FR"],
         setSpellCheckerLanguages: vi.fn(),
+        setSpellCheckerEnabled: vi.fn(),
         webRequest: { onBeforeSendHeaders: vi.fn() },
       };
       sessions.set(partition, browserSession);
@@ -251,6 +253,7 @@ describe("BrowserSession", () => {
           getSpellCheckerLanguages: vi.fn(() => ["en-US"]),
           availableSpellCheckerLanguages: ["en-US"],
           setSpellCheckerLanguages: vi.fn(),
+          setSpellCheckerEnabled: vi.fn(),
           webRequest: { onBeforeSendHeaders: vi.fn() },
         };
         sessions.set(partition, browserSession);

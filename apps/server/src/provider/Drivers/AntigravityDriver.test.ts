@@ -396,7 +396,8 @@ const layerDeps = ServerConfig.layerTest(process.cwd(), {
   prefix: "t3-antigravity-driver-config-",
 }).pipe(
   Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
-  Layer.provideMerge(ServerSettings.layerTest()),
+  // t3code-disconnected: provider update checks default off (DISCONNECTED.md); these cover them.
+  Layer.provideMerge(ServerSettings.layerTest({ enableProviderUpdateChecks: true })),
   Layer.provideMerge(
     Layer.mock(BackgroundPolicy.BackgroundPolicy)({
       shouldRunScopeWork: () => Effect.succeed(false),
