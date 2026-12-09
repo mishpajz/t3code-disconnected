@@ -306,7 +306,7 @@ describe("DirectEndpoints Tailscale Serve", () => {
       }),
   );
 
-  effectIt.effect(
+  itTailscale(
     "keeps the newer interface capture when an older async bridge check completes last",
     () =>
       Effect.gen(function* () {

@@ -304,8 +304,9 @@ it.effect(
         hostedAppUrl: "https://t3.example.com",
       });
       expect(aboveCeiling.launched[0]?.runtimeMode).toBe("auto-accept-edits");
+      // t3code-disconnected: MCP clients get a local link, not the hosted app's (DISCONNECTED.md).
       expect(aboveCeiling.result).toMatchObject({
-        link: `https://t3.example.com/threads/environment/${encodeURIComponent(aboveCeiling.launched[0]?.threadId ?? "")}`,
+        link: `[Fix](t3-thread://v2/environment/${aboveCeiling.launched[0]?.threadId ?? ""})`,
       });
 
       const requested = yield* launchWith("full-access", "approval-required", {
