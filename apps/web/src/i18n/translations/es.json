@@ -23421,5 +23421,7 @@
   "020d18c320e5dd3f": "Bajar",
   "f706aecb14cff5d5": ["Entrada: ", ["tokens"], ", ", ["cached"], " en caché"],
   "4dfea773d58f15a8": ["Entrada: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Salida: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Salida: ", ["tokens"]],
+  "ca02f6525e73cf12": "Instala la compilación de T3 Code correspondiente en esa máquina para actualizar este servidor.",
+  "72d93a519fa56870": "Cómo trata tus datos el T3 Code original. Esta compilación no recopila datos de uso."
 }

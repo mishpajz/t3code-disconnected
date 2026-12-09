@@ -1,5 +1,6 @@
 import * as NodeOS from "node:os";
 
+import { T3_CONNECT_ENABLED } from "@t3tools/shared/disconnected";
 import {
   RelayHostRequestHostView,
   RelayHostRequestStatus,
@@ -236,6 +237,13 @@ const unreachable = (cause: unknown) =>
 /** Posts a signed proof and decodes the host view. */
 const postHostProof = Effect.fn("cloud.host_enrollment.post")(
   function* (url: string, proof: string) {
+    // t3code-disconnected: a request saved by an earlier upstream build is never sent to its relay,
+    // not even to cancel it; callers still clean up locally (DISCONNECTED.md).
+    if (!T3_CONNECT_ENABLED) {
+      return yield* new HostEnrollmentUnavailableError({
+        message: "T3 Connect is turned off in this build.",
+      });
+    }
     const http = yield* HttpClient.HttpClient;
     const response = yield* HttpClientRequest.post(url).pipe(
       HttpClientRequest.bodyJson({ proof }),
