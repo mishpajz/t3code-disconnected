@@ -1079,8 +1079,8 @@ export function resolveWindowsServerAsarIgnoreGlobs(arch: typeof BuildArch.Type)
 
 // t3code-disconnected: the fork builds natively on Windows, so its payload also carries the
 // server compile cache (23 files in 0.1.11, growing with the server's chunks) that upstream's
-// cross-built installers skip.
-export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 120;
+// cross-built installers skip. 0.1.15-1 packaged 140 files.
+export const WINDOWS_PACKAGED_PAYLOAD_FILE_LIMIT = 160;
 export const WINDOWS_SERVER_RESOURCE_SOURCE_DIR = "apps/desktop/prod-resources/windows-server";
 export const WINDOWS_SERVER_EXTRA_RESOURCES = [
   {
