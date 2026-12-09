@@ -151,7 +151,8 @@ without `remote` keeps the server on loopback and revokes remote pairings.
       `apps/web/src/lib/bootError.ts`, `scripts/npm-launcher`, `packages/ssh/src/tunnel.ts`).
 - [x] **LiteLLM pricing** fetched from GitHub: usage costs use a bundled snapshot of the rates
       instead, even on refresh (`REMOTE_PRICING_ENABLED`,
-      `apps/server/src/usage/usageBundledRates.ts`). Price overrides and provider-reported
+      `apps/server/src/usage/usageBundledRates.ts`, refreshed by hand with
+      `vp run usage-rates:refresh`). Price overrides and provider-reported
       costs still apply.
 - [x] **ACP registry**: local ACP commands only, no registry index (not even in background
       provider checks), browsing from the Welcome page, package downloads or CDN icons (`ACP_REGISTRY_ENABLED`, `packages/provider-acp-registry`,
