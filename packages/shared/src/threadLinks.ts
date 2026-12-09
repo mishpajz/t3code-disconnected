@@ -1,4 +1,5 @@
 import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@t3tools/contracts";
+import { PROMPT_LINKS_ENABLED } from "./disconnected.ts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import type { Nodes } from "mdast";
@@ -276,9 +277,13 @@ function threadLinkHref({ environmentId, threadId }: ThreadLink): string {
     return V1_PREFIX + (UNSAFE_HREF.test(threadId) ? encodeURIComponent(threadId) : threadId);
   }
   // A v2 link splits at its first slash, so an environment id holding one cannot be written there.
-  return environmentId.includes("/") || UNSAFE_HREF.test(environmentId + threadId)
+  if (!environmentId.includes("/") && !UNSAFE_HREF.test(environmentId + threadId)) {
+    return `${V2_PREFIX}${environmentId}/${threadId}`;
+  }
+  // t3code-disconnected: no app.t3.codes link; an escaped v1 link names the thread (DISCONNECTED.md).
+  return PROMPT_LINKS_ENABLED
     ? hostedThreadLink({ environmentId, threadId })
-    : `${V2_PREFIX}${environmentId}/${threadId}`;
+    : V1_PREFIX + encodeURIComponent(threadId);
 }
 
 // A label is plain text, such as a thread's title: escaped, its brackets, backslashes and inline

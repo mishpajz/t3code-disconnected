@@ -11,6 +11,7 @@ import {
   type RuntimeMode,
   type ThreadId,
 } from "@t3tools/contracts";
+import { PROMPT_LINKS_ENABLED } from "@t3tools/shared/disconnected";
 import * as Context from "effect/Context";
 import type * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -192,7 +193,8 @@ export const threadLinkFor = (
 ): string => {
   const hostedAppUrl = scope.client?.hostedAppUrl;
   const ref = { environmentId: scope.environmentId, threadId };
-  return hostedAppUrl === undefined
+  // t3code-disconnected: no app.t3.codes links (DISCONNECTED.md).
+  return hostedAppUrl === undefined || !PROMPT_LINKS_ENABLED
     ? formatThreadLink(ref, title)
     : hostedThreadLink(ref, hostedAppUrl);
 };

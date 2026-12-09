@@ -80,9 +80,12 @@ without `remote` keeps the server on loopback and revokes remote pairings.
   their authors' avatars. Link and tool favicons and provider-supplied logos load too; favicons for links come from Google's favicon service
   (`packages/shared/src/favicon.ts`). Azure DevOps links use the bundled Azure DevOps icon
   instead, so your organization's host is not sent to Google.
-- **Model APIs you configure.** Text generators and cloud dictation send requests to the
-  OpenAI, Anthropic, OpenRouter or xAI endpoint you set up, and opening OpenRouter's dictation
-  settings lists its models. HTTP quota sources poll the URL you give them.
+- **Model APIs you configure.** Text generators, cloud dictation and cloud read-aloud send
+  requests to the OpenAI, Anthropic, OpenRouter, ElevenLabs or xAI endpoint you set up, and
+  opening OpenRouter's dictation or read-aloud settings lists its models. HTTP quota sources poll the URL you give them.
+- **Agent setup on the Welcome page.** **Set up** on an agent whose CLI is missing runs that
+  vendor's install script (from `claude.ai`, `chatgpt.com` or `antigravity.google`) in a setup
+  terminal, since you start it yourself.
 - **Apple Speech on macOS.** When you pick Apple Speech, macOS may download the language
   model from Apple the first time you dictate in that language. Windows builds don't have it.
 - **Callbacks that MCP clients register.** A signed-in outside MCP client can subscribe to
@@ -96,7 +99,9 @@ without `remote` keeps the server on loopback and revokes remote pairings.
 
 - [x] **T3 Connect.** The cloud relay, account linking, managed endpoints, agent-activity
       publishing, held-webhook wake-ups and guest links, whose setting and share actions are
-      hidden, as is the relay admin permission when creating a pairing link (`apps/server/src/cloud`, `apps/server/src/relay`,
+      hidden, as is the relay admin permission when creating a pairing link. A machine request saved
+      by an earlier upstream build is removed locally without asking its relay to cancel it
+      (`apps/server/src/cloud`, `apps/server/src/relay`,
       `packages/client-runtime/src/relay`, `apps/web/src/components/chat/guestShareAvailability.ts`).
 - [x] **cloudflared.** Downloaded and run only for T3 Connect (`packages/shared/src/relayClient.ts`).
 - [x] **Clerk sign-in.** Only used by T3 Connect (`apps/web/src/components/clerk`,
@@ -109,7 +114,7 @@ without `remote` keeps the server on loopback and revokes remote pairings.
 - [x] **Bitbucket integration.** It checks sign-in against `api.bitbucket.org` whenever source
       control settings load, even with no token configured. Its server driver is left out, so
       Bitbucket is not listed and Bitbucket remotes read as unsupported
-      (`apps/server/src/sourceControl/sourceControlDefinitions.ts`).
+      (`apps/server/src/sourceControl/builtInDrivers.ts`).
 
 ### Turned off by default
 
@@ -164,8 +169,10 @@ without `remote` keeps the server on loopback and revokes remote pairings.
       the prompt to T3's hosted app. Pairing links for HTTPS endpoints point at the server
       itself instead of app.t3.codes, which would receive the endpoint. **Copy → Thread** and
       copying a thread chip, including one for a linked environment's thread inside a copied
-      table or selection, give a `t3-thread://` link instead of an app.t3.codes one
-      (`PROMPT_LINKS_ENABLED`, `apps/web/src/components/promptLinks/copyPromptLink.ts`,
+      table or selection, give a `t3-thread://` link instead of an app.t3.codes one, as do
+      thread ids a `t3-thread://` link cannot hold and the links MCP clients get
+      (`PROMPT_LINKS_ENABLED`, `packages/shared/src/threadLinks.ts`,
+      `apps/server/src/mcp/McpInvocationContext.ts`, `apps/web/src/components/promptLinks/copyPromptLink.ts`,
       `apps/web/src/components/settings/pairingUrls.ts`,
       `packages/client-runtime/src/threadReference.ts`).
 - [x] **Triage downloads**: opening a triage draft no longer looks up and clones upstream's
@@ -178,7 +185,8 @@ without `remote` keeps the server on loopback and revokes remote pairings.
       (`RUNTIME_DOWNLOADS_ENABLED`, `apps/server/src/device/DeviceToolchain.ts`,
       `apps/server/src/device/sshDeviceScript.ts`).
 - [x] **GitHub star prompt**: after a few prompts, upstream checks on `api.github.com` whether
-      your GitHub account starred `pingdotgg/t3code` and then asks for a star. Neither runs
+      your GitHub account starred `pingdotgg/t3code` and then asks for a star. Neither runs, nor
+      does syncing a dismissal to your environments
       (`GITHUB_STAR_PROMPT_ENABLED`, `apps/web/src/components/GitHubStarPrompt.tsx`).
 - [x] **Codex runtime upgrades at startup**: a T3-managed Codex install older than the build's
       pinned release is no longer downloaded over on startup; it keeps running until you update
@@ -186,8 +194,14 @@ without `remote` keeps the server on loopback and revokes remote pairings.
       `apps/server/src/provider/CodexInstallation.ts`).
 - [x] **Speech model downloads**: recording no longer downloads the Silero voice activity model
       from Hugging Face when it is missing; it uses an installed copy or raw audio. Downloading a
-      model in **Settings** still fetches it, since you start that yourself
-      (`RUNTIME_DOWNLOADS_ENABLED`, `apps/server/src/speech/SpeechService.ts`).
+      model in **Settings** still fetches it, since you start that yourself. Using a read-aloud
+      model file already on disk no longer downloads the runtime and voices it lacks; its
+      **Download** action fetches them (`RUNTIME_DOWNLOADS_ENABLED`,
+      `apps/server/src/speech/SpeechService.ts`, `apps/server/src/speech/LocalSpeechSynthesis.ts`).
+- [x] **Spellcheck dictionaries**: on Windows and Linux, Chromium's spellchecker downloads its
+      Hunspell dictionaries from Google, so it is off in the app window and the built-in browser.
+      macOS keeps its native spellchecker (`RUNTIME_DOWNLOADS_ENABLED`,
+      `apps/desktop/src/window/DesktopWindow.ts`, `apps/desktop/src/preview/BrowserSession.ts`).
 - [x] **Cloud VM check**: a background service with no `T3CODE_HOST` no longer connects to the
       cloud metadata address `169.254.169.254` to decide whether to hide its LAN addresses, so
       it always lists them (`CLOUD_METADATA_PROBE_ENABLED`,

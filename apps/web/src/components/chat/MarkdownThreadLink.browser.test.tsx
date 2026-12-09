@@ -210,3 +210,25 @@ it.for([{ name: "a machine only this environment links to", linkedId: "linked-vm
     expect(panel().surfaces).toHaveLength(1);
   },
 );
+
+// t3code-disconnected: a copied linked-environment thread links to T3 Code, not app.t3.codes.
+it("copies a linked environment thread as a link T3 Code opens", async () => {
+  const { registry } = setup();
+  using _registry = { [Symbol.dispose]: () => registry.dispose() };
+  state.linked = new Map([["linked-vm", "fs-17"]]);
+  await using screen = await render(
+    <RegistryContext value={registry}>
+      <MarkdownThreadLink
+        environmentId={EnvironmentId.make("environment")}
+        threadRef={HERE}
+        link={{ environmentId: EnvironmentId.make("linked-vm"), threadId: ThreadId.make("there") }}
+        label="Linked thread"
+      />
+    </RegistryContext>,
+  );
+  await vi.waitFor(() =>
+    expect(
+      screen.container.querySelector("[data-markdown-copy]")?.getAttribute("data-markdown-copy"),
+    ).toBe("[Linked thread](t3-thread://v2/linked-vm/there)"),
+  );
+});

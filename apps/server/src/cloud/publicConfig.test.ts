@@ -1,6 +1,7 @@
 import { assert, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
+import * as Result from "effect/Result";
 
 import { hasCloudPublicConfig, makeCloudCliOAuthConfig, relayUrlConfig } from "./publicConfig.ts";
 

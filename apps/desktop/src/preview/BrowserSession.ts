@@ -1,4 +1,5 @@
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { RUNTIME_DOWNLOADS_ENABLED } from "@t3tools/shared/disconnected";
 import type { Certificate, Session, WebContents } from "electron";
 import { app, BrowserWindow, session, systemPreferences } from "electron";
 import { msg } from "gt-i18n";
@@ -721,7 +722,11 @@ ${{ url: truncateForPrompt(url) }}`),
           }
           const browserSession = session.fromPartition(partition);
           // Each session has its own dictionaries; the app window's follow the OS the same way.
-          if (platform !== "darwin") {
+          // t3code-disconnected: Chromium's checker downloads its dictionaries from Google
+          // (DISCONNECTED.md).
+          if (platform !== "darwin" && !RUNTIME_DOWNLOADS_ENABLED) {
+            browserSession.setSpellCheckerEnabled(false);
+          } else if (platform !== "darwin") {
             const spellCheckerLanguages = resolveSpellCheckerLanguages(
               browserSession.getSpellCheckerLanguages(),
               preferredSystemLanguages,

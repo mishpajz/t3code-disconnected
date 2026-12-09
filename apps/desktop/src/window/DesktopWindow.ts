@@ -1,4 +1,5 @@
 import * as Clock from "effect/Clock";
+import { RUNTIME_DOWNLOADS_ENABLED } from "@t3tools/shared/disconnected";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -805,7 +806,11 @@ export const make = Effect.gen(function* () {
       callback(permission !== "openExternal"),
     );
     // macOS's native checker follows the system languages; elsewhere Chromium keeps en-US.
-    if (environment.platform !== "darwin") {
+    // t3code-disconnected: Chromium's checker downloads its dictionaries from Google, so it stays
+    // off outside macOS (DISCONNECTED.md).
+    if (environment.platform !== "darwin" && !RUNTIME_DOWNLOADS_ENABLED) {
+      window.webContents.session.setSpellCheckerEnabled(false);
+    } else if (environment.platform !== "darwin") {
       const session = window.webContents.session;
       const spellCheckerLanguages = resolveSpellCheckerLanguages(
         session.getSpellCheckerLanguages(),

@@ -15,6 +15,12 @@ import * as ServerConfig from "../config.ts";
 import * as LocalSpeechSynthesis from "./LocalSpeechSynthesis.ts";
 import * as SpeechModelStore from "./SpeechModelStore.ts";
 
+// t3code-disconnected: these tests cover upstream's installer, so they turn downloads on.
+vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
+  RUNTIME_DOWNLOADS_ENABLED: true,
+}));
+
 /** Runs `body` against the service, with an extracted runtime unless `runtime` is false. */
 const withService = <A, E>(
   store: Partial<SpeechModelStore.SpeechModelStore["Service"]>,
