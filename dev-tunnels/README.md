@@ -17,9 +17,13 @@ Before the first run, on every machine:
 ```
 
 Downloads the newest `disconnected-*` release from GitHub, installs it for the current user
-without prompts, and starts the app. It does nothing if that version is already installed,
-unless you pass `-Force`. Installing closes a running copy of the app first, including
-the agent sessions it is running. To run the script without cloning the repo:
+without prompts, and starts the app unless you pass `-NoLaunch`. It skips reinstalling the
+same version unless you pass `-Force`. Installing closes a running copy of the app first,
+including the agent sessions it is running.
+
+The script also asks WinGet to upgrade an existing GitHub Copilot CLI, even when the app
+is current or you pass `-NoLaunch`. It skips missing installations and continues if the
+upgrade fails. To run the script without cloning the repo:
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/mishpajz/t3code-disconnected/main/dev-tunnels/install.ps1)))
