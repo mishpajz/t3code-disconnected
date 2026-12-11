@@ -279,8 +279,9 @@ Then use **Settings → Environments → Add environment** with `http://127.0.0.
 pairing code. Repeat for each worker, and turn on **Load balancing** to spread new threads
 across them.
 
-[`dev-tunnels/`](./dev-tunnels/README.md) has PowerShell scripts that run the worker's server
-and tunnel, and the control machine's tunnel connections, in the background.
+- [x] **Automatic recovery on Windows.** The [Dev Tunnel scripts](./dev-tunnels/README.md)
+      can register per-user tasks to check workers and connections every two minutes.
+      Recovering a tunnel leaves the worker's running T3 server and agent sessions intact.
 
 ## Staying in sync with upstream
 

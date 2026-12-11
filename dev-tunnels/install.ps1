@@ -1,5 +1,5 @@
 # Downloads the newest t3code-disconnected Windows release, installs it silently
-# for the current user and starts the desktop app. See dev-tunnels/README.md.
+# for the current user, tries to upgrade both CLIs and starts the desktop app.
 # Usage: .\install.ps1 [-Tag disconnected-0.1.6-1] [-Force] [-NoLaunch]
 param(
   # Release tag to install. Empty picks the newest disconnected-* release.
@@ -49,6 +49,23 @@ if ($installed -and $installed.DisplayVersion -eq $version -and -not $Force -and
   Remove-Item $installer -ErrorAction SilentlyContinue
   if ($process.ExitCode -ne 0) { throw "Installer exited with code $($process.ExitCode)." }
   Write-Host "Installed $productName $version."
+}
+
+foreach ($package in 'GitHub.Copilot', 'Microsoft.devtunnel') {
+  try {
+    Write-Host "Checking for a $package upgrade..."
+    $winget = Get-Command winget.exe -CommandType Application | Select-Object -First 1
+    $upgrade = Start-Process -FilePath $winget.Source -NoNewWindow -Wait -PassThru -ArgumentList @(
+      "upgrade", "--id", $package, "--exact", "--source", "winget",
+      "--silent", "--disable-interactivity", "--accept-source-agreements", "--accept-package-agreements"
+    )
+    # WinGet also returns nonzero when the package is absent or already up to date.
+    if ($upgrade.ExitCode -notin @(0, 0x8A150014, 0x8A15002B)) {
+      Write-Warning "$package upgrade failed (winget exit code $($upgrade.ExitCode))."
+    }
+  } catch {
+    Write-Warning "Could not upgrade ${package}: $_"
+  }
 }
 
 if (-not $NoLaunch) {

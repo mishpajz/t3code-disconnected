@@ -1,16 +1,23 @@
-# Stops the devtunnel connections start-tunnels.ps1 started. With no tunnel
-# names it stops every `devtunnel connect` on this machine.
-# Usage: .\stop-tunnels.ps1 [worker-1, worker-2]
 param(
-  [string[]]$Tunnels = @()
+  [ValidateNotNullOrEmpty()][string[]]$Tunnels,
+  [string]$DevTunnelPath
 )
 
-Get-CimInstance Win32_Process -Filter "Name = 'devtunnel.exe'" |
-  Where-Object {
-    $line = $_.CommandLine
-    $line -match "\bconnect\b" -and
-      ($Tunnels.Count -eq 0 -or ($Tunnels | Where-Object { $line -match "\bconnect\s+$([regex]::Escape($_))\b" }))
-  } |
-  ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+. "$PSScriptRoot\common.ps1"
+$logs = "$env:USERPROFILE\.t3\tunnel-logs"
+$summaryLog = Join-Path $logs 'start-tunnels.log'
+$stateFile = Join-Path $logs 'enabled-tunnels.txt'
 
-Write-Host "Stopped tunnel connections."
+Invoke-Locked 'T3TunnelConnections' {
+  $enabled = @(Get-EnabledTunnels)
+  $names = @(Get-TunnelNames $Tunnels)
+  if (-not $names) { $names = $enabled }
+  if (-not $names) { return }
+  $remaining = @($enabled | Where-Object { $_ -notin $names })
+  Set-Content -LiteralPath $stateFile -Value $remaining
+  $devTunnel = Resolve-DevTunnel
+  foreach ($name in $names) {
+    foreach ($client in Get-DevTunnelProcess connect $name) { Stop-OwnedProcess $client }
+    Write-TunnelLog "Stopped $name."
+  }
+}

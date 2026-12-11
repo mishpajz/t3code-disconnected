@@ -1,16 +1,27 @@
-# Stops what start-worker.ps1 started: the T3 server listening on the port (not
-# the desktop app) and the devtunnel process hosting this tunnel.
-# Usage: .\stop-worker.ps1 -Port 4771 -Tunnel worker-1
 param(
-  [Parameter(Mandatory)][int]$Port,
-  [Parameter(Mandatory)][string]$Tunnel
+  [Parameter(Mandatory)][ValidateRange(1,65535)][int]$Port,
+  [Parameter(Mandatory)][ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9_.-]*$')][string]$Tunnel,
+  [string]$DevTunnelPath
 )
 
-Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
-  ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+. "$PSScriptRoot\common.ps1"
+$logs = "$env:USERPROFILE\.t3\worker-logs"
+$summaryLog = Join-Path $logs 'start-worker.log'
+$stateFile = Join-Path $logs "worker-$Port.txt"
 
-Get-CimInstance Win32_Process -Filter "Name = 'devtunnel.exe'" |
-  Where-Object { $_.CommandLine -match "\bhost\s+$([regex]::Escape($Tunnel))\b" } |
-  ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
-
-Write-Host "Stopped t3 on port $Port and tunnel $Tunnel."
+Invoke-Locked "T3Worker-$Port" {
+  if (Test-Path -LiteralPath $stateFile) {
+    if ((Get-Content -LiteralPath $stateFile) -ne $Tunnel) {
+      throw "A different tunnel is enabled on port $Port."
+    }
+    Remove-Item -LiteralPath $stateFile
+    Write-TunnelLog "Disabled $Tunnel on port $Port."
+  }
+  $devTunnel = Resolve-DevTunnel
+  $server = Get-WorkerProcess $Port
+  if (@($server).Count -gt 1) { throw "Multiple T3 servers match port $Port." }
+  $null = Test-Listeners $Port $server
+  foreach ($local in Get-DevTunnelProcess host $Tunnel) { Stop-OwnedProcess $local }
+  if ($server) { Stop-OwnedProcess $server }
+  Write-TunnelLog "Stopped $Tunnel and T3 on port $Port."
+}
