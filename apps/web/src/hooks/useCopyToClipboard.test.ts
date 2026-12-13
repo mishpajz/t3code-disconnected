@@ -1,3 +1,4 @@
+import { PROMPT_LINKS_ENABLED } from "@t3tools/shared/disconnected";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { EnvironmentId, ThreadId, type ThreadPullRequestLink } from "@t3tools/contracts";
@@ -110,7 +111,10 @@ describe("resolveActiveReferenceCopyTarget", () => {
       }),
     ).toMatchObject({
       kind: "thread",
-      value: "https://app.t3.codes/threads/env-1/thread-1",
+      // t3code-disconnected: thread links stay local (DISCONNECTED.md).
+      value: PROMPT_LINKS_ENABLED
+        ? "https://app.t3.codes/threads/env-1/thread-1"
+        : "[Main thread](t3-thread://v2/env-1/thread-1)",
       paletteTitle: "Copy thread",
       successTitle: "Thread copied",
     });
@@ -281,7 +285,10 @@ describe("resolveActiveReferenceCopyTarget", () => {
       }),
     ).toMatchObject({
       kind: "thread",
-      value: "https://app.t3.codes/threads/env-1/side-1",
+      // t3code-disconnected: thread links stay local (DISCONNECTED.md).
+      value: PROMPT_LINKS_ENABLED
+        ? "https://app.t3.codes/threads/env-1/side-1"
+        : "[Side investigation](t3-thread://v2/env-1/side-1)",
       description: "Side investigation",
       successTitle: "Thread copied",
     });
@@ -301,7 +308,10 @@ describe("resolveActiveReferenceCopyTarget", () => {
       }),
     ).toMatchObject({
       kind: "thread",
-      value: "https://app.t3.codes/threads/env-2/remote-1",
+      // t3code-disconnected: thread links stay local (DISCONNECTED.md).
+      value: PROMPT_LINKS_ENABLED
+        ? "https://app.t3.codes/threads/env-2/remote-1"
+        : "[Remote thread](t3-thread://v2/env-2/remote-1)",
       description: "Remote thread",
       successTitle: "Thread copied",
     });
@@ -315,7 +325,10 @@ describe("resolveActiveReferenceCopyTarget", () => {
       }),
     ).toMatchObject({
       kind: "thread",
-      value: "https://app.t3.codes/threads/env-1/thread-1",
+      // t3code-disconnected: thread links stay local (DISCONNECTED.md).
+      value: PROMPT_LINKS_ENABLED
+        ? "https://app.t3.codes/threads/env-1/thread-1"
+        : "[Main thread](t3-thread://v2/env-1/thread-1)",
     });
 
     expect(
