@@ -1,6 +1,7 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Effect has no incremental digest.
 import * as NodeCrypto from "node:crypto";
 import * as EffectNodeStream from "@effect/platform-node/NodeStream";
+import { RUNTIME_DOWNLOADS_ENABLED } from "@t3tools/shared/disconnected";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -197,7 +198,9 @@ const make = Effect.gen(function* () {
   }, Effect.scoped);
 
   const startInstall = Effect.suspend(() => {
-    if (installing || now() < retryAt) return Effect.void;
+    // t3code-disconnected: dictation no longer downloads the cleanup model from GitHub
+    // (DISCONNECTED.md); an installed copy is still used.
+    if (!RUNTIME_DOWNLOADS_ENABLED || installing || now() < retryAt) return Effect.void;
     installing = true;
     return install().pipe(
       Effect.tapError((error) =>

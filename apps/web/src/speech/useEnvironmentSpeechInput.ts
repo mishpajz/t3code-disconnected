@@ -17,6 +17,7 @@ import type {
   ProjectId,
   SpeechBenchmarkTier,
 } from "@t3tools/contracts";
+import { RUNTIME_DOWNLOADS_ENABLED } from "@t3tools/shared/disconnected";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { chooseSetupSpeechModel } from "@t3tools/shared/speech";
 import { useNavigate } from "@tanstack/react-router";
@@ -477,8 +478,12 @@ export function useEnvironmentSpeechInput(input: HookInput) {
       request: number,
     ) => {
       // On this machine the recommended model downloads straight away, beside the mic.
+      // t3code-disconnected: the setup dialog opens instead, so a model downloads only when the
+      // user picks Download (DISCONNECTED.md).
       const inline =
-        destination.clientHost === true && latestRef.current.input.inlineSetup === true;
+        RUNTIME_DOWNLOADS_ENABLED &&
+        destination.clientHost === true &&
+        latestRef.current.input.inlineSetup === true;
       setSetup({ ...INITIAL_SETUP, open: !inline, inline });
       const catalog = await runEnvironmentSpeech(
         getEnvironmentSpeechModels(connection, true),
