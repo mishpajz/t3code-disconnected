@@ -2,6 +2,7 @@ import "vite-plus/test/config";
 import * as NodeOS from "node:os";
 
 import type { DesktopBridge } from "@t3tools/contracts";
+import { T3_CONNECT_ENABLED } from "@t3tools/shared/disconnected";
 import { defaultInclude, defineConfig } from "vite-plus";
 import { Rolldown } from "vite-plus/pack";
 
@@ -22,9 +23,13 @@ const devElectronCommand =
   NodeOS.platform() === "win32"
     ? "node scripts/dev-electron.mjs"
     : "exec node scripts/dev-electron.mjs";
-const clerkPublishableKey = repoEnv.T3CODE_CLERK_PUBLISHABLE_KEY?.trim();
-const clerkJwtTemplate = repoEnv.T3CODE_CLERK_JWT_TEMPLATE?.trim();
-const relayUrl = repoEnv.T3CODE_RELAY_URL?.trim();
+// t3code-disconnected: T3 Connect is disabled (DISCONNECTED.md), so no build bakes in Clerk or
+// relay values that the bridge would hand to a custom frontend.
+const clerkPublishableKey = T3_CONNECT_ENABLED
+  ? repoEnv.T3CODE_CLERK_PUBLISHABLE_KEY?.trim()
+  : undefined;
+const clerkJwtTemplate = T3_CONNECT_ENABLED ? repoEnv.T3CODE_CLERK_JWT_TEMPLATE?.trim() : undefined;
+const relayUrl = T3_CONNECT_ENABLED ? repoEnv.T3CODE_RELAY_URL?.trim() : undefined;
 const connectConfig: DesktopBridge["connectConfig"] =
   clerkPublishableKey && clerkJwtTemplate && relayUrl
     ? { clerkPublishableKey, clerkJwtTemplate, relayUrl }

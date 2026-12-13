@@ -104,8 +104,9 @@ without `remote` keeps the server on loopback and revokes remote pairings.
       (`apps/server/src/cloud`, `apps/server/src/relay`,
       `packages/client-runtime/src/relay`, `apps/web/src/components/chat/guestShareAvailability.ts`).
 - [x] **cloudflared.** Downloaded and run only for T3 Connect (`packages/shared/src/relayClient.ts`).
-- [x] **Clerk sign-in.** Only used by T3 Connect (`apps/web/src/components/clerk`,
-      `apps/desktop/src/app/DesktopClerk.ts`).
+- [x] **Clerk sign-in.** Only used by T3 Connect. Desktop builds also leave Clerk and relay
+      values out of the bridge that custom frontends read (`apps/web/src/components/clerk`,
+      `apps/desktop/src/app/DesktopClerk.ts`, `apps/desktop/vite.config.ts`).
 - [x] **Tailscale integration.** It never installs Tailscale, but it runs the `tailscale`
       command when network access or Tailscale Serve is on, and at startup when a managed
       policy keeps clients local, to turn off Serve routes to the server (`packages/tailscale`,
@@ -167,7 +168,7 @@ without `remote` keeps the server on loopback and revokes remote pairings.
 - [x] **Prompt links** to app.t3.codes: the **Copy prompt link** button on messages and the
       command palette's copy prompt link actions are hidden, since opening such a link sends
       the prompt to T3's hosted app. Pairing links for HTTPS endpoints point at the server
-      itself instead of app.t3.codes, which would receive the endpoint. **Copy → Thread** and
+      itself instead of app.t3.codes, which would receive the endpoint. **Copy → Thread link** and
       copying a thread chip, including one for a linked environment's thread inside a copied
       table or selection, give a `t3-thread://` link instead of an app.t3.codes one, as do
       thread ids a `t3-thread://` link cannot hold and the links MCP clients get
@@ -193,11 +194,15 @@ without `remote` keeps the server on loopback and revokes remote pairings.
       it from **Settings** (`RUNTIME_DOWNLOADS_ENABLED`,
       `apps/server/src/provider/CodexInstallation.ts`).
 - [x] **Speech model downloads**: recording no longer downloads the Silero voice activity model
-      from Hugging Face when it is missing; it uses an installed copy or raw audio. Downloading a
-      model in **Settings** still fetches it, since you start that yourself. Using a read-aloud
+      from Hugging Face when it is missing; it uses an installed copy or raw audio. English
+      dictation no longer downloads the filler-word cleanup model from GitHub; it uses an
+      installed copy or the simpler built-in cleanup. Pressing the mic with no model installed
+      opens voice setup instead of downloading the recommended model straight away. Downloading a
+      model in setup or **Settings** still fetches it, since you start that yourself. Using a read-aloud
       model file already on disk no longer downloads the runtime and voices it lacks; its
       **Download** action fetches them (`RUNTIME_DOWNLOADS_ENABLED`,
-      `apps/server/src/speech/SpeechService.ts`, `apps/server/src/speech/LocalSpeechSynthesis.ts`).
+      `apps/server/src/speech/SpeechService.ts`, `apps/server/src/speech/cleanup/CleanupTagger.ts`,
+      `apps/server/src/speech/LocalSpeechSynthesis.ts`, `apps/web/src/speech/useEnvironmentSpeechInput.ts`).
 - [x] **Spellcheck dictionaries**: on Windows and Linux, Chromium's spellchecker downloads its
       Hunspell dictionaries from Google, so it is off in the app window and the built-in browser.
       macOS keeps its native spellchecker (`RUNTIME_DOWNLOADS_ENABLED`,
@@ -294,7 +299,7 @@ git rebase upstream/main
 
 The list of outbound calls above comes from an audit of upstream at commit
 [`bb7783e`](https://github.com/pingdotgg/t3code/commit/bb7783e295506ad423f527ed28a019836e331e8c); the fork itself started from a slightly newer `main`. It was re-audited after rebasing onto
-upstream `v0.1.10`, `v0.1.11` and `v0.1.12`.
+upstream `v0.1.10`, `v0.1.11`, `v0.1.12`, `v0.1.13`, `v0.1.15` and `v0.1.16`.
 After each rebase, run `egress-check/check.sh` and `node egress-check/source-check.mjs`
 and review anything new.
 
