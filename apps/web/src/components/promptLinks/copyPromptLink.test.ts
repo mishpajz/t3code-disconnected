@@ -9,6 +9,7 @@ import { useComposerDraftStore } from "~/composerDraftStore";
 import { composerPromptLink } from "./copyPromptLink";
 
 // t3code-disconnected: this test covers upstream's hosted prompt links, so it turns them on.
+// oxlint-disable-next-line t3code/no-mock-soup-in-tests -- t3code-disconnected: forces a DISCONNECTED.md gate for upstream's coverage.
 vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
   PROMPT_LINKS_ENABLED: true,

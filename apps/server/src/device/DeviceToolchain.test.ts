@@ -16,6 +16,7 @@ import {
 
 // t3code-disconnected: these tests cover upstream's installer, so they turn downloads on.
 const disconnectedGate = vi.hoisted(() => ({ runtimeDownloadsEnabled: true }));
+// oxlint-disable-next-line t3code/no-mock-soup-in-tests -- t3code-disconnected: forces a DISCONNECTED.md gate for upstream's coverage.
 vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
   get RUNTIME_DOWNLOADS_ENABLED() {

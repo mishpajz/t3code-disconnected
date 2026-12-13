@@ -88,7 +88,7 @@ const openTextSession = Effect.fn("CopilotTextGeneration.openSession")(function*
         yield* pool.release(client);
         return yield* shuttingDown;
       }
-      // @effect-diagnostics-next-line cryptoRandomUUIDInEffect:off -- Names a Copilot session; nothing replays it.
+      // oxlint-disable-next-line effecttsgo/crypto-random-uuid-in-effect -- Names a Copilot session; nothing replays it.
       const sessionId = `${TEXT_SESSION_PREFIX}${crypto.randomUUID()}`;
       pool.textSessions.add(sessionId);
       const creation = client.createTextSession({ ...options, sessionId });

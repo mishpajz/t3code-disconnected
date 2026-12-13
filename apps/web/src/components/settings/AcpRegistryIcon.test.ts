@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import * as Disconnected from "@t3tools/shared/disconnected";
 
 // t3code-disconnected: retain upstream CDN coverage; the disabled path is tested below.
+// oxlint-disable-next-line t3code/no-mock-soup-in-tests -- t3code-disconnected: forces a DISCONNECTED.md gate for upstream's coverage.
 vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
   ...(await importOriginal<typeof Disconnected>()),
   get ACP_REGISTRY_ENABLED() {

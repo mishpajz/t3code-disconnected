@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- Executes the generated SSH runner against local shell fixtures.
+// oxlint-disable effecttsgo/node-builtin-import -- Executes the generated SSH runner against local shell fixtures.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

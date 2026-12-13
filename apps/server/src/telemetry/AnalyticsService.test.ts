@@ -29,6 +29,7 @@ import * as AnalyticsService from "./AnalyticsService.ts";
 
 // t3code-disconnected: most tests here cover upstream's delivery, so they turn analytics on.
 const disconnectedGate = vi.hoisted(() => ({ analyticsEnabled: true }));
+// oxlint-disable-next-line t3code/no-mock-soup-in-tests -- t3code-disconnected: forces a DISCONNECTED.md gate for upstream's coverage.
 vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
   get ANALYTICS_ENABLED() {

@@ -1,3 +1,4 @@
+// oxlint-disable t3code/no-mock-soup-in-tests -- t3code-disconnected: isolates the fork's gate from the UI it switches off.
 import { EnvironmentId } from "@t3tools/contracts";
 import { expect, it, vi } from "vite-plus/test";
 

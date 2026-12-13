@@ -28,6 +28,7 @@ import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
 
 // t3code-disconnected: retain upstream registry coverage; the disabled path is tested below.
+// oxlint-disable-next-line t3code/no-mock-soup-in-tests -- t3code-disconnected: forces a DISCONNECTED.md gate for upstream's coverage.
 vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
   ...(await importOriginal<typeof Disconnected>()),
   get ACP_REGISTRY_ENABLED() {

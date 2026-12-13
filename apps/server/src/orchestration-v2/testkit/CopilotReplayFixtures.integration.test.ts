@@ -1,3 +1,4 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { describe } from "@effect/vitest";
 import { materializeReplayTranscriptWorkspace } from "@t3tools/provider-testing/replayTranscript";
 import * as Effect from "effect/Effect";
@@ -12,6 +13,6 @@ describe("Copilot replay fixtures", () => {
       harness: CopilotOrchestratorReplayHarness,
       materializeWorkspace: (transcript, workspace) =>
         Effect.succeed(materializeReplayTranscriptWorkspace(transcript, workspace)),
-    }),
+    }).pipe(Effect.provide(NodeCrypto.layerSecureRandom)),
   );
 });

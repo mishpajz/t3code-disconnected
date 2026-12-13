@@ -174,11 +174,15 @@ describe("RemoteOpenTargets", () => {
       ).pipe(
         Effect.provideService(HostProcess.Hostname, "bb-1"),
         Effect.provideService(HostProcess.Username, "t3-user"),
+        Effect.provideService(
+          HostProcess.Addresses,
+          Effect.succeed(new Set(["127.0.0.1", LAN_ADDRESS, "100.64.1.2"])),
+        ),
         Effect.provide(
           RemoteOpenTargets.layer.pipe(
             Layer.provide(
               Layer.mergeAll(
-                layerNet({ ipv4: true, ipv6: false }),
+                layerNet({ ipv4: false, ipv6: false, lan: true }),
                 Layer.succeed(
                   ChildProcessSpawner.ChildProcessSpawner,
                   ChildProcessSpawner.make(() => Effect.die("unexpected tailscale process")),

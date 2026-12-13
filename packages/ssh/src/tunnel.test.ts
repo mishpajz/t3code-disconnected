@@ -1633,6 +1633,7 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")("remote stop sc
   );
 });
 // t3code-disconnected: preserve upstream enabled behavior; disabled behavior has focused coverage.
+// oxlint-disable-next-line t3code/no-mock-soup-in-tests -- t3code-disconnected: forces a DISCONNECTED.md gate for upstream's coverage.
 vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
   RUNTIME_DOWNLOADS_ENABLED: true,

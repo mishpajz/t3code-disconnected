@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @effect-diagnostics nodeBuiltinImport:off globalConsole:off globalFetch:off globalDate:off - A one-shot maintainer script; synchronous Node APIs keep it small.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-console, effecttsgo/global-fetch, effecttsgo/global-date -- A one-shot maintainer script; synchronous Node APIs keep it small.
 // t3code-disconnected: regenerates apps/server/src/usage/usageBundledRates.ts from LiteLLM's price
 // list. The app never fetches prices; a maintainer runs this by hand. Pass a downloaded copy of the
 // JSON as the first argument to skip the download.

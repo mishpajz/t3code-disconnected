@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- Read approvals resolve real symlinks in a temporary checkout.
+// oxlint-disable effecttsgo/node-builtin-import -- Read approvals resolve real symlinks in a temporary checkout.
 import {
   CopilotClient,
   type CopilotSession,

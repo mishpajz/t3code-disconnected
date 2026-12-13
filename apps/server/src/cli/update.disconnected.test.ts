@@ -41,5 +41,9 @@ it.effect.each([{ args: [] }, { args: ["1.2.3"] }])(
         return Effect.void;
       }),
       Effect.provide(Layer.mergeAll(NodeServices.layer, NetService.layer)),
+      Effect.provideService(
+        HttpClient.HttpClient,
+        HttpClient.make(() => Effect.die("unexpected request")),
+      ),
     ),
 );
