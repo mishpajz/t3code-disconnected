@@ -22,8 +22,12 @@ subnet_route="$(ip -4 route show dev eth0 | head -n 1)"
 gateway="$(python3 -c "import ipaddress,sys; print(next(ipaddress.ip_network(sys.argv[1]).hosts()))" "${subnet_route%% *}")"
 ip route add default via "$gateway" dev eth0 2>/dev/null || ip route add default dev eth0
 
+# Like loopback, the container's own address never leaves the machine. The server
+# probes it when it checks whether sshd listens on the LAN.
+own_ip="$(ip -4 -o addr show dev eth0 | awk '{ print $4 }' | cut -d/ -f1 | head -n 1)"
+local_dst="dst net 127.0.0.0/8${own_ip:+ or dst host $own_ip}"
 tcpdump -i any -nn -l -tttt -U \
-  '(tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0 and not dst net 127.0.0.0/8) or (udp and not dst net 127.0.0.0/8)' \
+  "(tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0 and not ($local_dst)) or (udp and not ($local_dst))" \
   > "$out/packets.txt" 2> "$out/tcpdump.log" &
 tcpdump_pid=$!
 sleep 2
