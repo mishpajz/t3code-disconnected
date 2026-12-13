@@ -1,5 +1,6 @@
-// @effect-diagnostics nodeBuiltinImport:off globalTimers:off
+// oxlint-disable effecttsgo/node-builtin-import -- A one-shot maintainer script that records fixtures outside the app runtime.
 // The Copilot SDK is Promise-based and owns its CLI process, as production's client does.
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 
@@ -21,6 +22,7 @@ import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
@@ -36,7 +38,10 @@ import {
 import { provideDeterministicTestRuntime } from "../src/orchestration-v2/testkit/DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "../src/orchestration-v2/testkit/fixtures/index.ts";
 import { materializeFixtureInput } from "../src/orchestration-v2/testkit/fixtures/shared.ts";
-import { runOrchestratorV2ProviderReplayScenario } from "../src/orchestration-v2/testkit/ProviderReplayHarness.ts";
+import {
+  enabledInstanceSettings,
+  runOrchestratorV2ProviderReplayScenario,
+} from "../src/orchestration-v2/testkit/ProviderReplayHarness.ts";
 
 const CLOCK_TICK = Duration.millis(20);
 // Opaque provider blobs and quota snapshots the adapter never reads.
@@ -183,9 +188,7 @@ const record = Effect.gen(function* () {
     fixtureInput,
     driver: variant.driver,
     modelSelection: variant.modelSelection,
-  }).pipe(Effect.provide(IdAllocator.layer));
-  const continuationOptions =
-    variant.runContinuationWorker === true ? { runContinuationWorker: true } : {};
+  }).pipe(Effect.provide(IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layerSecureRandom))));
 
   yield* Effect.gen(function* () {
     yield* followWallClock.pipe(Effect.forkScoped);
@@ -210,7 +213,7 @@ const record = Effect.gen(function* () {
             launchArgs: launch.args,
           }),
       },
-      continuationOptions,
+      { settings: enabledInstanceSettings(variant) },
     );
   }).pipe(Effect.scoped, provideDeterministicTestRuntime);
 
@@ -238,7 +241,7 @@ const record = Effect.gen(function* () {
         runtimePolicyOverride: { ...variant.runtimePolicyOverride, cwd: replayWorkspace },
       },
       CopilotOrchestratorReplayHarness,
-      continuationOptions,
+      { settings: enabledInstanceSettings(variant) },
     );
     variant.assertOutput(replayResult, transcript);
   }).pipe(

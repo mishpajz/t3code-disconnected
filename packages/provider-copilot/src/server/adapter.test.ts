@@ -1,3 +1,4 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, expect, it } from "@effect/vitest";
 import {
@@ -132,7 +133,7 @@ const settings = Schema.decodeSync(CopilotSettings)({ enabled: true });
 const modelSelection = { instanceId: INSTANCE_ID, model: "auto" };
 const testLayer = Layer.mergeAll(
   NodeServices.layer,
-  IdAllocator.layer,
+  IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layerSecureRandom)),
   McpProviderSessions.layer,
   ProviderContinuationRequests.layer,
   TestProviderHost.layer().pipe(Layer.provide(NodeServices.layer)),

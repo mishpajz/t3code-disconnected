@@ -16,6 +16,7 @@ import * as NpmRelease from "./npmRelease.ts";
 import { vi } from "vite-plus/test";
 
 // t3code-disconnected: these tests cover upstream's lookup, so they turn release checks on.
+// oxlint-disable-next-line t3code/no-mock-soup-in-tests -- t3code-disconnected: forces a DISCONNECTED.md gate for upstream's coverage.
 vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
   NPM_RELEASE_CHECK_ENABLED: true,

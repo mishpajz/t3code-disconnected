@@ -18,6 +18,7 @@ import * as EnvironmentKeys from "./environmentKeys.ts";
 import * as HostEnrollment from "./HostEnrollment.ts";
 
 // t3code-disconnected: these tests cover upstream's enrollment, so they turn T3 Connect on.
+// oxlint-disable-next-line t3code/no-mock-soup-in-tests -- t3code-disconnected: forces a DISCONNECTED.md gate for upstream's coverage.
 vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
   T3_CONNECT_ENABLED: true,

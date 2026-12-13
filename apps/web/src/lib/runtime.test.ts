@@ -49,6 +49,7 @@ describe("web runtime relay telemetry policy", () => {
     vi.resetModules();
     // t3code-disconnected: this covers upstream's relay tracing policy; the fork gate that keeps
     // it off is covered in publicConfig.disconnected.test.ts.
+    // oxlint-disable-next-line t3code/no-mock-soup-in-tests -- t3code-disconnected: forces a DISCONNECTED.md gate for upstream's coverage.
     vi.doMock("@t3tools/shared/disconnected", () => ({ T3_CONNECT_ENABLED: true }));
     vi.stubEnv("T3CODE_TELEMETRY_ENABLED", "false");
     vi.stubEnv("T3CODE_OTEL_SDK_DISABLED", "true");

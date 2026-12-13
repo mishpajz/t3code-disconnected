@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- Runs the published launcher with a fetch trap in a subprocess.
+// oxlint-disable effecttsgo/node-builtin-import -- Runs the published launcher with a fetch trap in a subprocess.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

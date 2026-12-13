@@ -457,10 +457,10 @@ export const makeCopilotAdapterV2 = Effect.fn("makeCopilotAdapterV2")(function* 
       ...(cause === undefined ? {} : { cause }),
     });
 
-  const instructions = (hasT3Mcp: boolean, hasDeviceTools: boolean) =>
+  const instructions = (hasT3Mcp: boolean, hasDeviceTools: boolean, hasBrowserTools: boolean) =>
     [
       buildRuntimeInstructions({ harness: "GitHub Copilot" }),
-      t3OrchestrationSystemPrompt(hasT3Mcp, hasDeviceTools)?.trim(),
+      t3OrchestrationSystemPrompt(hasT3Mcp, hasDeviceTools, hasBrowserTools)?.trim(),
     ]
       .filter((part): part is string => Boolean(part))
       .join("\n\n");
@@ -1612,7 +1612,11 @@ export const makeCopilotAdapterV2 = Effect.fn("makeCopilotAdapterV2")(function* 
           ...(selection.effort ? { reasoningEffort: selection.effort } : {}),
           ...(selection.contextTier ? { contextTier: selection.contextTier } : {}),
           workingDirectory: cwd,
-          instructions: instructions(mcp !== undefined, mcp?.capabilities?.has("device") === true),
+          instructions: instructions(
+            mcp !== undefined,
+            mcp?.capabilities?.has("device") === true,
+            mcp?.capabilities?.has("preview") === true,
+          ),
           ...(compactionThreshold === undefined ? {} : { compactionThreshold }),
           mcpServers: mcp
             ? {

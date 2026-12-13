@@ -1459,7 +1459,6 @@ export const ORCHESTRATOR_REPLAY_FIXTURES: ReadonlyArray<OrchestratorReplayFixtu
           import.meta.url,
         ),
         modelSelection: COPILOT_MODEL_SELECTION,
-        runContinuationWorker: true,
         assertOutput: assertCopilotBackgroundSubagentOutput,
       },
     ],

@@ -18,6 +18,7 @@ import { pickSourceRef } from "./TriageService.ts";
 
 // t3code-disconnected: these tests cover upstream's clone, so they turn it on.
 const disconnectedGate = vi.hoisted(() => ({ triageUpstreamFetchEnabled: true }));
+// oxlint-disable-next-line t3code/no-mock-soup-in-tests -- t3code-disconnected: forces a DISCONNECTED.md gate for upstream's coverage.
 vi.mock("@t3tools/shared/disconnected", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@t3tools/shared/disconnected")>()),
   get TRIAGE_UPSTREAM_FETCH_ENABLED() {

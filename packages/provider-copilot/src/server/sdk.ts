@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- Windows needs taskkill to stop a wrapper's process tree, and SDK callbacks resolve links.
+// oxlint-disable effecttsgo/node-builtin-import -- Windows needs taskkill to stop a wrapper's process tree, and SDK callbacks resolve links.
 import {
   CopilotClient,
   RuntimeConnection,
@@ -708,7 +708,7 @@ export const startCopilotClient = Effect.fn("startCopilotClient")(function* (
   createClient: CopilotSdkFactory,
   launch: CopilotLaunch,
 ) {
-  // @effect-diagnostics-next-line abortControllerInEffect:off - Interruption must abort before awaiting the CLI's stop.
+  // oxlint-disable-next-line effecttsgo/abort-controller-in-effect -- Interruption must abort before awaiting the CLI's stop.
   const controller = new AbortController();
   const runFork = Effect.runForkWith(yield* Effect.context<never>());
   const starting = createClient(launch, {
