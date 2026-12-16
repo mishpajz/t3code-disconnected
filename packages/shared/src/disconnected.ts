@@ -45,6 +45,9 @@ export const GITHUB_STAR_PROMPT_ENABLED = !DISCONNECTED;
 /** Background services connect to 169.254.169.254 to tell whether they run on a cloud VM. */
 export const CLOUD_METADATA_PROBE_ENABLED = !DISCONNECTED;
 
+/** T3 wordmark in the app UI; the fork shows no product logo there. */
+export const T3_WORDMARK_ENABLED = !DISCONNECTED;
+
 /**
  * Packaged desktop builds use their own app ID, install folder and profile folder. With
  * upstream's, Windows and package managers see the fork as upstream T3 Code, upstream's

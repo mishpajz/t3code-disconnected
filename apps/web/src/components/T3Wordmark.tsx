@@ -1,6 +1,10 @@
+import { T3_WORDMARK_ENABLED } from "@t3tools/shared/disconnected";
+import { AppWindowIcon } from "lucide-react";
 import type { SVGProps } from "react";
 
 export function T3Wordmark(props: SVGProps<SVGSVGElement>) {
+  // t3code-disconnected: unbranded glyph where the wordmark marks T3 Code activity.
+  if (!T3_WORDMARK_ENABLED) return <AppWindowIcon {...props} />;
   return (
     <svg {...props} viewBox="15.5309 37 94.3941 56.96" xmlns="http://www.w3.org/2000/svg">
       <path

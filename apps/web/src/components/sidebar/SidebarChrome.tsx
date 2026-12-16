@@ -5,6 +5,7 @@ import { memo } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 
 import { useAtomValue } from "@effect/atom-react";
+import { T3_WORDMARK_ENABLED } from "@t3tools/shared/disconnected";
 import { useEnvironmentIdentificationMode } from "../../hooks/useSettings";
 import { useHiddenNavigationEntries } from "../../hooks/useHiddenNavigationEntries";
 import { shortcutLabelForCommand } from "../../keybindings";
@@ -172,6 +173,10 @@ function HistoryNavigationButton({
 
 function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
   const gt = useGT();
+  // t3code-disconnected: no product logo; keep the titlebar inset so controls clear the window buttons.
+  if (!T3_WORDMARK_ENABLED) {
+    return <span className="ml-[var(--workspace-titlebar-content-left)] hidden md:block" />;
+  }
   return (
     <Link
       aria-label={gt`T3 Code home`}
@@ -187,6 +192,7 @@ function SidebarBrand({ onBackdrop }: { onBackdrop: boolean }) {
 }
 
 function SidebarBrandMark({ onBackdrop }: { onBackdrop: boolean }) {
+  if (!T3_WORDMARK_ENABLED) return null;
   return (
     <span className="inline-flex min-w-0 items-baseline gap-1 text-sm font-medium tracking-tight">
       <T3Wordmark aria-label="T3" className="h-[1cap] w-auto shrink-0" />

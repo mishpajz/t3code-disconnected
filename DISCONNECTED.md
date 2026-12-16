@@ -248,6 +248,12 @@ Providers the fork adds on top of upstream's. They run only the CLI the user con
       starts empty and is not copied from upstream's `t3code-v2`. Threads and projects in
       `~/.t3` are shared as before (`DESKTOP_OWN_APP_IDENTITY`, `scripts/build-desktop-artifact.ts`,
       `apps/desktop/src/app/DesktopUserData.ts`).
+- [x] **M5 app icon, no in-app logo.** The app icon reads **M5** instead of **T3** (the
+      `text.svg` layers in `assets/*/app-icon.icon` and the assets exported from them), and the
+      app UI drops the T3 wordmark from the sidebar and standalone pages and uses a plain glyph
+      where it marked T3 Code activity (`T3_WORDMARK_ENABLED`, `apps/web/src/components/T3Wordmark.tsx`).
+      The macOS PNGs were exported with the CLI's `macOS` preset and pasted into the old pre-Tahoe
+      canvas; re-export them in Icon Composer after changing the icon (`assets/README.md`).
 - [x] **Egress check.** Runs the server and web UI with no route to the internet and
       records every DNS lookup and connection attempt ([`egress-check/`](./egress-check/README.md)).
       Runs before every Windows installer build.
